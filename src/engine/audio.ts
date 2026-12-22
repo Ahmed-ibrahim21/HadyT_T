@@ -5,11 +5,28 @@
 
 class SanctumAudio {
   private ctx: AudioContext | null = null;
-  private enabled = false;
+  private enabled = true;
+  private unlocked = false;
   private lastHoverAt = 0;
 
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const unlock = () => {
+        if (this.unlocked) return;
+        this.unlocked = true;
+        if (this.enabled) {
+          this.ensureContext();
+        }
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('keydown', unlock);
+      };
+      window.addEventListener('pointerdown', unlock, { passive: true });
+      window.addEventListener('keydown', unlock, { passive: true });
+    }
+  }
+
   private ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined' || !this.unlocked) return null;
     if (!this.ctx) {
       const AudioCtx =
         window.AudioContext ||
@@ -28,6 +45,7 @@ class SanctumAudio {
   }
 
   public toggle(): boolean {
+    this.unlocked = true;
     this.enabled = !this.enabled;
     if (this.enabled) {
       this.ensureContext();
