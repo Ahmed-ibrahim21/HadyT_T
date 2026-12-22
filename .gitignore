@@ -1,0 +1,16 @@
+# Build output
+dist/
+.astro/
+.vercel/
+
+# Dependencies
+node_modules/
+
+# Env & logs
+.env
+.env.*
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

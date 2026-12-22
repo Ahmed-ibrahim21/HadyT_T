@@ -1,0 +1,136 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import HudNav from '../components/HudNav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = site.description, image = site.avatar } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.shortRole}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cairo',
+    addressCountry: 'EG',
+  },
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Persistent Three.js 3D Sanctum -->
+    <div id="sanctum-gl" transition:persist="gl" aria-hidden="true"></div>
+    <div class="sanctum-vignette" transition:persist="vignette" aria-hidden="true"></div>
+
+    <!-- Persistent Pointer FX Canvas + Tactical Reticle -->
+    <canvas id="pointer-fx-canvas" transition:persist="pointer-canvas" aria-hidden="true"></canvas>
+    <div id="game-reticle" transition:persist="reticle" aria-hidden="true">
+      <span class="reticle-ring"></span>
+      <span class="reticle-core"></span>
+      <span id="game-reticle-label"></span>
+    </div>
+
+    <!-- Directional Sliding Blade / Shutter Page Transition Curtain -->
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">
+      <div class="curtain-blade-left"></div>
+      <div class="curtain-blade-right"></div>
+      <div class="curtain-sigil">
+        <span>LOADING REALM</span>
+        <div class="curtain-line"></div>
+      </div>
+    </div>
+
+    <!-- Achievement / Discovery Toast Host -->
+    <div id="game-toast-host" transition:persist="toasts" aria-live="polite"></div>
+
+    <div class="site-shell">
+      <HudNav />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <!-- Persistent Bottom AAA Game HUD Bar -->
+    <aside class="bottom-hud" transition:persist="bottom-hud" aria-label="Explorer HUD">
+      <div class="container bottom-hud-inner">
+        <div class="hud-xp-cluster">
+          <span class="hud-xp-rank" id="hud-xp-rank">INITIATE</span>
+          <div class="hud-xp-bar" aria-hidden="true">
+            <div class="hud-xp-fill" id="hud-xp-fill"></div>
+          </div>
+          <span id="hud-xp-val">100 / 600 XP</span>
+        </div>
+
+        <div class="hud-compass" aria-hidden="true">
+          <div id="hud-compass-track">
+            <span>W</span><span>·</span><span>NW</span><span>·</span><b>N</b><span>·</span><span>NE</span><span>·</span><b>E</b><span>·</span><span>SE</span><span>·</span><b>S</b><span>·</span><span>SW</span><span>·</span><span>W</span>
+          </div>
+        </div>
+
+        <div class="hud-keys">
+          <span><kbd class="keycap">←</kbd><kbd class="keycap">→</kbd>SLIDE QUESTS</span>
+          <span><kbd class="keycap">CLICK</kbd>PULSE 3D</span>
+        </div>
+      </div>
+    </aside>
+
+    <script>
+      import { startSanctumRuntime } from '../engine/runtime';
+      startSanctumRuntime();
+    </script>
+  </body>
+</html>

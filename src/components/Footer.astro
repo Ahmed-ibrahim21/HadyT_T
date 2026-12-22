@@ -1,0 +1,142 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="footer-coords font-mono">{site.coordinates} · {site.location}</p>
+        <p class="footer-name font-display">{site.name}</p>
+        <p class="footer-role">{site.role}</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2 class="footer-heading font-mono">Navigate</h2>
+          <ul>
+            <li><a href="/">Sanctum</a></li>
+            <li><a href="/#quests">Quest Board</a></li>
+            <li><a href="/about">Character Sheet</a></li>
+            <li><a href={site.resumeUrl} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading font-mono">Portals</h2>
+          <ul>
+            {
+              site.socials.map((s) => (
+                <li>
+                  <a href={s.href} target="_blank" rel="noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom font-mono">
+      <span>© {new Date().getFullYear()} {site.name}. All works belong to their respective clients &amp; creator.</span>
+      <a href={`mailto:${site.email}`} class="footer-mail">{site.email}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(5rem, 10vw, 8rem);
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(12, 11, 10, 0.72) 0%, rgba(7, 6, 7, 0.96) 100%);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-coords {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .footer-name {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .footer-role {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-heading {
+    margin: 0 0 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .footer-col a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    transition: color 0.25s var(--ease-out);
+  }
+
+  .footer-col a:hover {
+    color: var(--ink);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .footer-mail {
+    color: var(--accent);
+    transition: color 0.25s var(--ease-out);
+  }
+
+  .footer-mail:hover {
+    color: var(--accent-bright);
+  }
+
+  @media (max-width: 820px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

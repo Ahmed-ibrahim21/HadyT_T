@@ -1,0 +1,1156 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, featuredProjects, vaultArchive } from '../data/site';
+
+const categories = ['All', '3D & CGI', 'Advertising', 'Key Visuals'] as const;
+const firstQuest = featuredProjects[0];
+
+const mainMenuOptions = [
+  {
+    num: '01',
+    label: 'Mission Select',
+    sub: '08 Flagship Commercial & 3D Quests',
+    href: '#quests',
+    intelTag: 'PRIMARY CAMPAIGN // 08 MISSIONS',
+    intelTitle: 'Enter the Quest Deck',
+    intelDesc:
+      'Slide through commercial 3D visualizations, CGI/VFX films, and advertising key visuals crafted for MENA brands.',
+    camX: 1.15,
+    camY: 0.05,
+    camZ: 5.5,
+  },
+  {
+    num: '02',
+    label: 'Character Sheet',
+    sub: 'Stats, Loadout & Guild History',
+    href: '/about',
+    intelTag: 'PROFILE // LVL 05+ SENIOR',
+    intelTitle: 'Inspect Attributes & Loadout',
+    intelDesc:
+      'Blender 3D, Cycles, Photoshop, and Nuke mastery backed by 5+ years across Riyadh, Cairo, and Muscat.',
+    camX: -0.95,
+    camY: 0.15,
+    camZ: 5.9,
+  },
+  {
+    num: '03',
+    label: 'Relic Vault',
+    sub: 'Elden Ring, God of War & Sci-Fi Art',
+    href: '#vault',
+    intelTag: 'ARCHIVE // 36 BEHANCE WORKS',
+    intelTitle: 'Personal Worlds & Fan Art',
+    intelDesc:
+      'Explore dark-fantasy posters, matte paintings, and gaming visual tributes including Elden Ring and Ragnarok.',
+    camX: 1.45,
+    camY: -0.15,
+    camZ: 5.3,
+  },
+  {
+    num: '04',
+    label: 'Guild Summon',
+    sub: 'Freelance & Full-Time Inquiries',
+    href: '#summon',
+    intelTag: 'COMMS // AVAILABLE NOW',
+    intelTitle: 'Start a New Collaboration',
+    intelDesc:
+      'Direct email, phone, and resume links to bring Ahmed onto your next commercial campaign or studio team.',
+    camX: 0.65,
+    camY: 0.25,
+    camZ: 6.2,
+  },
+];
+---
+
+<Base>
+  <!-- HERO: AAA VIDEO GAME MAIN MENU -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="hero-status font-mono" data-intro>
+          <span class="status-rune" aria-hidden="true"></span>
+          <span>{site.availability} · {site.location}</span>
+        </div>
+
+        <h1 class="hero-title font-display" data-intro>
+          AHMED<br />HANY
+        </h1>
+
+        <p class="hero-class font-mono" data-intro>{site.role}</p>
+
+        <!-- Interactive AAA Main Menu Stack -->
+        <nav class="game-menu" aria-label="Main game menu" data-intro>
+          {
+            mainMenuOptions.map((opt, idx) => (
+              <a
+                href={opt.href}
+                class:list={['menu-item', { 'is-focused': idx === 0 }]}
+                data-menu-option
+                data-reticle="SELECT"
+                data-intel-tag={opt.intelTag}
+                data-intel-title={opt.intelTitle}
+                data-intel-desc={opt.intelDesc}
+                data-cam-x={opt.camX}
+                data-cam-y={opt.camY}
+                data-cam-z={opt.camZ}
+              >
+                <span class="menu-blade" aria-hidden="true" />
+                <span class="menu-num font-mono">{opt.num}</span>
+                <span class="menu-copy">
+                  <strong class="menu-label font-display">{opt.label}</strong>
+                  <span class="menu-sub font-mono">{opt.sub}</span>
+                </span>
+                <span class="menu-arrow font-mono" aria-hidden="true">▸</span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <!-- Right: Live Intel Briefing + Telemetry -->
+      <aside class="hero-intel codex-frame" data-intro aria-label="Active menu briefing">
+        <div class="intel-head font-mono">
+          <span>CODEX // {site.handle}</span>
+          <span>{site.coordinates}</span>
+        </div>
+
+        <div class="intel-live">
+          <span id="menu-intel-tag" class="intel-tag font-mono">{mainMenuOptions[0].intelTag}</span>
+          <h2 id="menu-intel-title" class="intel-title font-display">
+            {mainMenuOptions[0].intelTitle}
+          </h2>
+          <p id="menu-intel-desc" class="intel-desc">{mainMenuOptions[0].intelDesc}</p>
+        </div>
+
+        <div class="stat-grid">
+          {
+            site.stats.map((st) => (
+              <div class="stat-cell">
+                <span class="stat-code font-mono">{st.code}</span>
+                <strong class="stat-val font-mono">{st.value}</strong>
+                <span class="stat-label">{st.label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE HORIZONTAL SLIDING MISSION SELECT DECK -->
+  <section id="quests" class="section deck-section">
+    <div class="container">
+      <div class="section-head" data-reveal="left">
+        <div>
+          <div class="section-tag">Interactive Mission Select · Use ← → Arrows or Click</div>
+          <h2 class="section-title">Quest Deck</h2>
+        </div>
+        <div class="deck-controls">
+          <button
+            type="button"
+            class="deck-btn font-mono"
+            data-deck-prev
+            data-reticle="PREV"
+            aria-label="Previous quest"
+          >
+            ← PREV
+          </button>
+          <span id="deck-counter" class="deck-counter font-mono">01 / 08</span>
+          <button
+            type="button"
+            class="deck-btn font-mono"
+            data-deck-next
+            data-reticle="NEXT"
+            aria-label="Next quest"
+          >
+            NEXT →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mission-deck" class="mission-deck" data-reveal="up">
+      <div class="deck-viewport">
+        <div class="deck-track" data-deck-track>
+          {
+            featuredProjects.map((project, idx) => (
+              <a
+                href={`/work/${project.slug}`}
+                class:list={['mission-slide codex-frame', { 'is-active': idx === 0 }]}
+                data-mission-slide
+                data-reticle="LAUNCH"
+                data-code={project.questCode}
+                data-category={project.category}
+                data-year={project.year}
+                data-title={project.title}
+                data-summary={project.summary}
+                data-client={project.client}
+                data-tools={project.tools.join(' · ')}
+                data-href={`/work/${project.slug}`}
+              >
+                <div class="slide-media">
+                  <img
+                    src={project.cover}
+                    alt={`${project.title} — ${project.subtitle}`}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  <div class="slide-scrim" aria-hidden="true" />
+                  <span class="slide-code font-mono">
+                    {project.questCode} · {project.category}
+                  </span>
+                  <span class="slide-year font-mono">{project.year}</span>
+                </div>
+                <div class="slide-foot">
+                  <h3 class="slide-title font-display">{project.title}</h3>
+                  <span class="slide-sub font-mono">{project.subtitle}</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Progress Dots -->
+      <div class="deck-dots" role="group" aria-label="Select mission slide">
+        {
+          featuredProjects.map((p, idx) => (
+            <button
+              type="button"
+              class:list={['deck-dot', { 'is-active': idx === 0 }]}
+              data-deck-dot
+              aria-label={`Select ${p.title}`}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            />
+          ))
+        }
+      </div>
+
+      <!-- Active Mission Briefing HUD -->
+      <div class="container">
+        <div class="mission-briefing codex-frame">
+          <div class="brief-main">
+            <span id="brief-code" class="brief-code font-mono">
+              {firstQuest.questCode} · {firstQuest.category} · {firstQuest.year}
+            </span>
+            <h3 id="brief-title" class="brief-title font-display">{firstQuest.title}</h3>
+            <p id="brief-sub" class="brief-sub">{firstQuest.summary}</p>
+          </div>
+          <div class="brief-side">
+            <div class="brief-meta font-mono">
+              <span>CLIENT: <b id="brief-client">{firstQuest.client}</b></span>
+              <span>LOADOUT: <b id="brief-tools">{firstQuest.tools.join(' · ')}</b></span>
+            </div>
+            <a id="brief-launch" href={`/work/${firstQuest.slug}`} class="btn btn-primary" data-reticle="PLAY">
+              <span>Launch Mission</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERABLE FULL QUEST ROSTER -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal="right">
+        <div>
+          <div class="section-tag">Full Campaign Index · Filter by Class</div>
+          <h2 class="section-title">All Quests</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter quests by discipline">
+          {
+            categories.map((cat, idx) => {
+              const val = cat === 'All' ? 'all' : cat;
+              return (
+                <button
+                  type="button"
+                  class:list={['filter-pill font-mono', { 'is-active': idx === 0 }]}
+                  data-quest-filter={val}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  {cat === 'All' ? 'All Quests' : cat}
+                </button>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <div class="quest-grid">
+        {
+          featuredProjects.map((project, i) => (
+            <article
+              class="quest-card codex-frame"
+              data-quest-card
+              data-category={project.category}
+              data-tilt
+              data-reveal={i % 2 === 0 ? 'left' : 'right'}
+              data-delay={String((i % 2) * 0.08)}
+            >
+              <a href={`/work/${project.slug}`} class="quest-link" data-reticle="OPEN">
+                <div class="quest-media">
+                  <img
+                    src={project.cover}
+                    alt={`${project.title} — ${project.subtitle}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="quest-scrim" aria-hidden="true" />
+                  <span class="quest-badge font-mono">
+                    {project.questCode} · {project.category}
+                  </span>
+                  <span class="quest-year font-mono">{project.year}</span>
+                </div>
+
+                <div class="quest-body">
+                  <div class="quest-meta font-mono">
+                    <span>{project.client}</span>
+                    {project.views ? <span>{project.views.toLocaleString()} VIEWS</span> : null}
+                  </div>
+                  <h3 class="quest-title font-display">{project.title}</h3>
+                  <p class="quest-sub">{project.subtitle}</p>
+                  <div class="quest-tools">
+                    {project.tools.slice(0, 3).map((tool) => (
+                      <span class="tool-chip font-mono">{tool}</span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RELIC VAULT: GAMING & ARCHIVE ARTWORKS -->
+  <section id="vault" class="section vault-section">
+    <div class="container">
+      <div class="section-head" data-reveal="left">
+        <div>
+          <div class="section-tag">Relic Vault · Gaming, Sci-Fi &amp; Archive</div>
+          <h2 class="section-title">Worlds &amp; Fan Art</h2>
+        </div>
+        <p class="section-sub">
+          From Elden Ring and God of War Ragnarok posters to Blade Runner 2049, matte paintings, and
+          automotive visual studies.
+        </p>
+      </div>
+
+      <div class="vault-grid">
+        {
+          vaultArchive.map((item, idx) => (
+            <a
+              href={item.behanceUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="vault-card codex-frame"
+              data-tilt
+              data-reticle="INSPECT"
+              data-reveal={idx % 2 === 0 ? 'left' : 'right'}
+              data-delay={String((idx % 4) * 0.05)}
+            >
+              <div class="vault-thumb">
+                <img src={item.cover} alt={item.title} loading="lazy" decoding="async" />
+              </div>
+              <div class="vault-info">
+                <span class="vault-cat font-mono">{item.category}</span>
+                <h3 class="vault-title">{item.title}</h3>
+                <span class="vault-stats font-mono">
+                  {item.views} views · {item.appreciations} ♥
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="vault-cta" data-reveal="up">
+        <a
+          href="https://www.behance.net/Ahmed_Gallery"
+          target="_blank"
+          rel="noreferrer"
+          class="btn btn-ghost"
+        >
+          <span>Explore All 36 Works on Behance</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMON / CONTACT FINALE -->
+  <section id="summon" class="section">
+    <div class="container">
+      <div class="summon-box codex-frame" data-reveal="left">
+        <div class="summon-copy">
+          <div class="section-tag">Guild Summon · Direct Contact</div>
+          <h2 class="section-title">Start a New Quest</h2>
+          <p class="summon-text">
+            Looking for a Visual Artist, 3D Generalist, or Senior Retoucher for a commercial
+            campaign, CGI film, or full-time creative role? Send a direct message.
+          </p>
+          <div class="summon-actions">
+            <a href={`mailto:${site.email}`} class="btn btn-primary" data-reticle="MAIL">
+              <span>{site.email}</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href={site.resumeUrl} target="_blank" rel="noreferrer" class="btn btn-ghost">
+              <span>View Resume</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="summon-details font-mono">
+          <div class="detail-row">
+            <span class="detail-k">STATUS</span>
+            <span class="detail-v accent">{site.availability}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-k">LOCATION</span>
+            <span class="detail-v">{site.location} (Remote Worldwide)</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-k">PHONE</span>
+            <a href={`tel:${site.phone}`} class="detail-v">{site.phone}</a>
+          </div>
+          <div class="detail-row">
+            <span class="detail-k">ARTSTATION</span>
+            <a
+              href="https://www.artstation.com/ahmedhany15"
+              target="_blank"
+              rel="noreferrer"
+              class="detail-v"
+            >
+              artstation.com/ahmedhany15 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO: AAA MAIN MENU */
+  .hero {
+    min-height: calc(100dvh - var(--hud-h) - 46px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2rem, 5vh, 4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 1rem;
+  }
+
+  .status-rune {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(212, 168, 83, 0.75);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(2.8rem, 7.2vw, 6.2rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: 0.07em;
+    color: var(--ink);
+    text-shadow: 0 12px 42px rgba(0, 0, 0, 0.75);
+  }
+
+  .hero-class {
+    margin: 0.9rem 0 1.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Interactive AAA Game Menu Stack */
+  .game-menu {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 520px;
+  }
+
+  .menu-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--line);
+    background: rgba(14, 13, 12, 0.72);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition:
+      transform 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
+  }
+
+  .menu-blade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(212, 168, 83, 0.22) 0%, rgba(212, 168, 83, 0.04) 70%, transparent 100%);
+    border-left: 3px solid var(--accent-bright);
+    transform: translateX(-102%);
+    transition: transform 0.35s var(--ease-out);
+    z-index: 0;
+  }
+
+  .menu-item > *:not(.menu-blade) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-num {
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+  }
+
+  .menu-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .menu-label {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .menu-sub {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .menu-arrow {
+    color: var(--accent);
+    opacity: 0.45;
+    transform: translateX(-4px);
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+  }
+
+  .menu-item:hover,
+  .menu-item.is-focused {
+    border-color: var(--line-strong);
+    transform: translateX(10px);
+  }
+
+  .menu-item:hover .menu-blade,
+  .menu-item.is-focused .menu-blade {
+    transform: translateX(0);
+  }
+
+  .menu-item:hover .menu-arrow,
+  .menu-item.is-focused .menu-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  /* Right Intel Panel */
+  .hero-intel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .intel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .intel-live {
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .intel-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+
+  .intel-title {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .intel-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .stat-cell {
+    padding: 0.8rem;
+    background: rgba(9, 9, 11, 0.65);
+    border: 1px solid rgba(212, 168, 83, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .stat-code {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+
+  .stat-val {
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    color: var(--ink);
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  .section {
+    padding-block: clamp(4rem, 7vw, 6rem);
+  }
+
+  /* HORIZONTAL SLIDING MISSION SELECT DECK */
+  .deck-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .deck-btn {
+    min-height: 40px;
+    padding: 0.45rem 1.05rem;
+    border: 1px solid var(--line-strong);
+    background: rgba(18, 17, 16, 0.85);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+
+  .deck-btn:hover {
+    background: var(--accent);
+    color: var(--ground);
+  }
+
+  .deck-counter {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-bright);
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .deck-viewport {
+    overflow: hidden;
+    padding-block: 1rem 1.5rem;
+  }
+
+  .deck-track {
+    display: flex;
+    gap: 24px;
+    will-change: transform;
+  }
+
+  .mission-slide {
+    flex: 0 0 min(680px, 82vw);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0.42;
+    transform: scale(0.92);
+    transition:
+      opacity 0.45s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      border-color 0.35s var(--ease-out);
+  }
+
+  .mission-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--accent);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(212, 168, 83, 0.14);
+  }
+
+  .slide-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0c0b0a;
+  }
+
+  .slide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .mission-slide.is-active:hover .slide-media img {
+    transform: scale(1.04);
+  }
+
+  .slide-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, transparent 45%, rgba(9, 9, 11, 0.82) 100%);
+  }
+
+  .slide-code,
+  .slide-year {
+    position: absolute;
+    padding: 0.3rem 0.65rem;
+    background: rgba(9, 9, 11, 0.84);
+    border: 1px solid var(--line);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .slide-code {
+    top: 0.9rem;
+    left: 0.9rem;
+    color: var(--accent-bright);
+  }
+
+  .slide-year {
+    bottom: 0.9rem;
+    right: 0.9rem;
+    color: var(--ink);
+  }
+
+  .slide-foot {
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .slide-title {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.05em;
+  }
+
+  .slide-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .deck-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 0.25rem 0 1.75rem;
+  }
+
+  .deck-dot {
+    width: 24px;
+    height: 4px;
+    background: rgba(212, 168, 83, 0.24);
+    transition: background-color 0.25s var(--ease-out), width 0.25s var(--ease-out);
+  }
+
+  .deck-dot.is-active {
+    width: 44px;
+    background: var(--accent-bright);
+  }
+
+  .mission-briefing {
+    padding: 1.5rem 1.85rem;
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .brief-code {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .brief-title {
+    margin: 0.3rem 0 0.45rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  }
+
+  .brief-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 58ch;
+  }
+
+  .brief-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .brief-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .brief-meta b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* FILTERS & QUEST ROSTER */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .filter-pill {
+    min-height: 38px;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line);
+    background: rgba(18, 17, 16, 0.72);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .filter-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ground);
+    font-weight: 600;
+  }
+
+  .quest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 1.85rem);
+  }
+
+  .quest-card {
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  .quest-card[hidden] {
+    display: none;
+  }
+
+  .quest-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .quest-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0c0b;
+  }
+
+  .quest-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .quest-card:hover .quest-media img {
+    transform: scale(1.05);
+  }
+
+  .quest-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, transparent 45%, rgba(9, 9, 11, 0.78) 100%);
+    pointer-events: none;
+  }
+
+  .quest-badge,
+  .quest-year {
+    position: absolute;
+    padding: 0.3rem 0.65rem;
+    background: rgba(9, 9, 11, 0.84);
+    border: 1px solid var(--line);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .quest-badge {
+    top: 0.9rem;
+    left: 0.9rem;
+    color: var(--accent-bright);
+  }
+
+  .quest-year {
+    bottom: 0.9rem;
+    right: 0.9rem;
+    color: var(--ink);
+  }
+
+  .quest-body {
+    padding: 1.35rem 1.45rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .quest-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .quest-title {
+    margin: 0.15rem 0 0;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    transition: color 0.25s var(--ease-out);
+  }
+
+  .quest-card:hover .quest-title {
+    color: var(--accent-bright);
+  }
+
+  .quest-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .quest-tools {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tool-chip {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    background: rgba(212, 168, 83, 0.08);
+    border: 1px solid rgba(212, 168, 83, 0.22);
+  }
+
+  /* VAULT GRID */
+  .vault-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .vault-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  .vault-thumb {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #0d0c0b;
+  }
+
+  .vault-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .vault-card:hover .vault-thumb img {
+    transform: scale(1.06);
+  }
+
+  .vault-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .vault-cat {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .vault-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .vault-stats {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .vault-cta {
+    margin-top: 2.25rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* SUMMON BOX */
+  .summon-box {
+    padding: clamp(2rem, 5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .summon-text {
+    margin: 1rem 0 1.75rem;
+    color: var(--muted);
+    max-width: 52ch;
+    font-size: 1rem;
+  }
+
+  .summon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .summon-details {
+    display: grid;
+    gap: 1rem;
+    padding: 1.4rem;
+    background: rgba(9, 9, 11, 0.7);
+    border: 1px solid var(--line);
+  }
+
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(212, 168, 83, 0.12);
+  }
+
+  .detail-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .detail-k {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .detail-v {
+    font-size: 0.85rem;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .detail-v.accent {
+    color: var(--accent-bright);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid,
+    .mission-briefing,
+    .summon-box {
+      grid-template-columns: 1fr;
+    }
+    .vault-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .quest-grid,
+    .vault-grid {
+      grid-template-columns: 1fr;
+    }
+    .menu-item:hover,
+    .menu-item.is-focused {
+      transform: translateX(4px);
+    }
+  }
+</style>

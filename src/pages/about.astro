@@ -1,0 +1,387 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, experience, education, toolLoadout, disciplines } from '../data/site';
+---
+
+<Base
+  title="Character Sheet"
+  description={`About ${site.name} — ${site.role}. Experience, tools loadout, and contact.`}
+>
+  <section class="char-page">
+    <div class="container">
+      <!-- CHARACTER HEADER -->
+      <div class="char-hero codex-frame" data-intro>
+        <div class="char-portrait">
+          <img src={site.avatar} alt={`Portrait of ${site.name}`} width="230" height="230" />
+          <span class="portrait-rank font-mono">LVL 05+ · SENIOR</span>
+        </div>
+
+        <div class="char-identity">
+          <div class="section-tag">Character Sheet · {site.location}</div>
+          <h1 class="char-name font-display">{site.name}</h1>
+          <p class="char-class font-mono">{site.role}</p>
+          <p class="char-bio">{site.bio}</p>
+
+          <div class="char-actions">
+            <a href={`mailto:${site.email}`} class="btn btn-primary">
+              <span>Summon via Email</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href={site.resumeUrl} target="_blank" rel="noreferrer" class="btn btn-ghost">
+              <span>Download Resume</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href={site.brandsUrl} target="_blank" rel="noreferrer" class="btn btn-ghost">
+              <span>Brands Worked For</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTRIBUTES / BEHANCE METRICS -->
+      <div class="char-stats-row" data-reveal>
+        {
+          site.stats.map((st) => (
+            <div class="char-stat codex-frame">
+              <span class="font-mono stat-code">{st.code}</span>
+              <strong class="font-mono stat-num">{st.value}</strong>
+              <span class="stat-name">{st.label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- EQUIPPED TOOL LOADOUT & DISCIPLINES -->
+      <div class="loadout-grid">
+        <section class="codex-frame panel" data-reveal>
+          <div class="section-tag">Inventory · Primary Software</div>
+          <h2 class="panel-title font-display">Equipped Loadout</h2>
+          <div class="loadout-list">
+            {
+              toolLoadout.map((tool) => (
+                <div class="loadout-item">
+                  <div>
+                    <strong class="tool-name">{tool.name}</strong>
+                    <span class="tool-slot">{tool.slot}</span>
+                  </div>
+                  <span class="tool-tier font-mono">{tool.tier}</span>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="codex-frame panel" data-reveal data-delay="0.08">
+          <div class="section-tag">Skill Tree · Core Craft</div>
+          <h2 class="panel-title font-display">Disciplines</h2>
+          <div class="discipline-tags">
+            {disciplines.map((d) => <span class="discipline-chip font-mono">{d}</span>)}
+          </div>
+
+          <div class="edu-block">
+            <div class="section-tag">Academy</div>
+            <h3 class="edu-school font-display">{education.institution}</h3>
+            <p class="edu-meta font-mono">
+              {education.degree} · {education.period}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- GUILD HISTORY (LINKEDIN EXPERIENCE) -->
+      <section class="guild-section" data-reveal>
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Expedition Log · 2021 – 2026</div>
+            <h2 class="section-title">Guild History</h2>
+          </div>
+          <p class="section-sub">
+            Agency roles and remote commercial engagements across Egypt, Saudi Arabia, and Oman.
+          </p>
+        </div>
+
+        <div class="timeline">
+          {
+            experience.map((job, idx) => (
+              <article class="timeline-item codex-frame" data-reveal data-delay={String((idx % 3) * 0.05)}>
+                <div class="timeline-head">
+                  <div>
+                    <h3 class="job-role font-display">{job.role}</h3>
+                    <p class="job-company">{job.company} · {job.location}</p>
+                  </div>
+                  <div class="job-meta font-mono">
+                    <span class="job-period">{job.period}</span>
+                    <span class="job-type">{job.type}</span>
+                  </div>
+                </div>
+                <div class="job-skills">
+                  {job.skills.map((s) => (
+                    <span class="skill-pill font-mono">{s}</span>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .char-page {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .char-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .char-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .char-portrait img {
+    width: 185px;
+    height: 185px;
+    object-fit: cover;
+    border: 1.5px solid var(--accent);
+    padding: 4px;
+    background: var(--ground);
+  }
+
+  .portrait-rank {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-bright);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    background: rgba(9, 9, 11, 0.8);
+  }
+
+  .char-name {
+    margin: 0;
+    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+    letter-spacing: 0.06em;
+    line-height: 1.02;
+  }
+
+  .char-class {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .char-bio {
+    margin: 0 0 1.5rem;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .char-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .char-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .char-stat {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-code {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+
+  .stat-num {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    color: var(--ink);
+  }
+
+  .stat-name {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .loadout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .panel {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .panel-title {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  }
+
+  .loadout-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .loadout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: rgba(9, 9, 11, 0.65);
+    border: 1px solid rgba(212, 168, 83, 0.14);
+  }
+
+  .tool-name {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .tool-slot {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .tool-tier {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line);
+  }
+
+  .discipline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
+  }
+
+  .discipline-chip {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    background: rgba(212, 168, 83, 0.08);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .edu-block {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .edu-school {
+    margin: 0.3rem 0;
+    font-size: 1.25rem;
+  }
+
+  .edu-meta {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .timeline {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .timeline-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .job-role {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+  }
+
+  .job-company {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .job-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  .job-period {
+    color: var(--accent-bright);
+  }
+
+  .job-type {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skill-pill {
+    padding: 0.22rem 0.55rem;
+    font-size: 0.68rem;
+    border: 1px solid rgba(212, 168, 83, 0.2);
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .char-hero,
+    .loadout-grid {
+      grid-template-columns: 1fr;
+    }
+    .char-stats-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .job-meta {
+      align-items: flex-start;
+    }
+  }
+</style>

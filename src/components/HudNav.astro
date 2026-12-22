@@ -1,0 +1,249 @@
+---
+import { site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const navItems = [
+  { label: 'Sanctum', href: '/', active: pathname === '/' },
+  { label: 'Quests', href: '/#quests', active: pathname.startsWith('/work/') },
+  { label: 'Character', href: '/about', active: pathname.startsWith('/about') },
+  { label: 'Summon', href: '/#summon', active: false },
+];
+---
+
+<header class="hud-header">
+  <div class="container hud-inner">
+    <a href="/" class="hud-brand" data-sfx="hover">
+      <span class="brand-diamond" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="font-display brand-name">{site.name}</span>
+        <span class="font-mono brand-sub">3D &amp; VISUAL ART</span>
+      </span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Primary navigation">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={['hud-link', { 'is-active': item.active }]}
+            aria-current={item.active ? 'page' : undefined}
+          >
+            <span class="hud-link-label">{item.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hud-controls">
+      <button
+        type="button"
+        class="sound-btn font-mono"
+        data-sound-toggle
+        aria-pressed="false"
+        aria-label="Toggle interface sound effects"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span data-sound-label>SFX OFF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hud-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--hud-h);
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.55) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hud-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hud-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+  }
+
+  .brand-diamond {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out);
+  }
+
+  .hud-brand:hover .brand-diamond {
+    transform: rotate(135deg);
+    background-color: var(--accent);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .hud-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 2.2vw, 2rem);
+  }
+
+  .hud-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.25s var(--ease-out);
+  }
+
+  .hud-link-label {
+    display: inline-block;
+    transition: transform 0.28s var(--ease-out);
+  }
+
+  .hud-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  .hud-link:hover,
+  .hud-link.is-active {
+    color: var(--ink);
+  }
+
+  .hud-link:hover .hud-link-label {
+    transform: translateY(-2px);
+  }
+
+  .hud-link:hover::after,
+  .hud-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    background: rgba(18, 17, 16, 0.75);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    transition:
+      border-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out),
+      background-color 0.25s var(--ease-out);
+  }
+
+  .sound-btn:hover,
+  .sound-btn.is-active {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+  }
+
+  .sound-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+  }
+
+  .sound-bars i {
+    display: block;
+    width: 2px;
+    height: 4px;
+    background: currentColor;
+    transition: height 0.25s var(--ease-out);
+  }
+
+  .sound-btn.is-active .sound-bars i:nth-child(1) {
+    height: 7px;
+    animation: barBounce 0.9s ease-in-out infinite;
+  }
+  .sound-btn.is-active .sound-bars i:nth-child(2) {
+    height: 11px;
+    animation: barBounce 0.75s ease-in-out 0.15s infinite;
+  }
+  .sound-btn.is-active .sound-bars i:nth-child(3) {
+    height: 6px;
+    animation: barBounce 0.85s ease-in-out 0.3s infinite;
+  }
+
+  @keyframes barBounce {
+    0%,
+    100% {
+      transform: scaleY(0.5);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .brand-sub {
+      display: none;
+    }
+    .hud-nav {
+      gap: 0.55rem;
+    }
+    .hud-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+    .sound-btn span[data-sound-label] {
+      display: none;
+    }
+  }
+</style>

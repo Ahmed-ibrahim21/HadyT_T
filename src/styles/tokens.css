@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Ahmed Hany — The Atelier Codex Design Tokens
+   Dark-fantasy RPG Sanctum: Obsidian Void + Grace Gold + Parchment Ivory
+   ========================================================================== */
+
+:root {
+  --ground: #09090b;
+  --surface: #121110;
+  --surface-raised: #1b1916;
+  --surface-glass: rgba(18, 17, 16, 0.78);
+  --ink: #f2ece1;
+  --muted: #a69d8e;
+  --dim: #736b5f;
+  --line: rgba(212, 168, 83, 0.22);
+  --line-strong: rgba(212, 168, 83, 0.55);
+  --accent: #d4a853;
+  --accent-bright: #f2ce82;
+  --accent-soft: rgba(212, 168, 83, 0.12);
+  --curtain: #060607;
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius: 2px;
+  --hud-h: 72px;
+}

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Uncharted Realm (404)" description="This path lies beyond the mapped sanctum.">
+  <section class="lost-page">
+    <div class="container lost-inner">
+      <div class="codex-frame lost-card" data-intro>
+        <span class="font-mono lost-code">ERROR 404 · UNCHARTED REALM</span>
+        <h1 class="font-display lost-title">You Have Strayed Beyond the Map</h1>
+        <p class="lost-text">
+          The page you tried to summon does not exist in this codex. Return to the sanctum to
+          continue exploring quests.
+        </p>
+        <a href="/" class="btn btn-primary">
+          <span>Return to Sanctum</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost-page {
+    min-height: calc(100dvh - var(--hud-h) - 160px);
+    display: grid;
+    place-items: center;
+    padding-block: 4rem;
+  }
+
+  .lost-card {
+    max-width: 580px;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .lost-code {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+
+  .lost-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.12;
+  }
+
+  .lost-text {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+  }
+</style>

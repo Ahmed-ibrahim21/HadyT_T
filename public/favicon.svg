@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#09090B" />
+  <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#D4A853" stroke-width="2.5" />
+  <polygon points="32,14 50,32 32,50 14,32" fill="none" stroke="#D4A853" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="32" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#F2ECE1">A</text>
+</svg>

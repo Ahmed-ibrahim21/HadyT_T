@@ -1,0 +1,280 @@
+---
+import Base from '../../layouts/Base.astro';
+import { featuredProjects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return featuredProjects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: featuredProjects[(index + 1) % featuredProjects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  nextProject: Project;
+}
+
+const { project, nextProject } = Astro.props;
+---
+
+<Base title={`${project.title} — ${project.subtitle}`} description={project.summary} image={project.cover}>
+  <article class="case-page">
+    <div class="container">
+      <div class="case-breadcrumb font-mono" data-intro>
+        <a href="/#quests">← Back to Quest Board</a>
+        <span>{project.questCode} · {project.category}</span>
+      </div>
+
+      <header class="case-header">
+        <h1 class="case-title font-display" data-intro>{project.title}</h1>
+        <p class="case-subtitle" data-intro>{project.subtitle}</p>
+
+        <div class="case-specs codex-frame" data-intro>
+          <div class="spec-item">
+            <span class="spec-label font-mono">Client / Realm</span>
+            <strong class="spec-val">{project.client}</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label font-mono">Role</span>
+            <strong class="spec-val">{project.role}</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label font-mono">Released</span>
+            <strong class="spec-val font-mono">{project.publishDate}</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label font-mono">Tools Loadout</span>
+            <strong class="spec-val">{project.tools.join(' · ')}</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="case-story-grid" data-reveal>
+        <div class="case-narrative">
+          <div class="section-tag">Quest Briefing</div>
+          {project.story.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <aside class="case-links codex-frame">
+          <span class="spec-label font-mono">External Portals</span>
+          <a href={project.behanceUrl} target="_blank" rel="noreferrer" class="btn btn-primary">
+            <span>View Full Case on Behance</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          {
+            project.externalUrl && (
+              <a
+                href={project.externalUrl.href}
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-ghost"
+              >
+                <span>{project.externalUrl.label}</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          {
+            project.vimeoUrl && (
+              <a href={project.vimeoUrl} target="_blank" rel="noreferrer" class="btn btn-ghost">
+                <span>Watch 3D Reel on Vimeo</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </aside>
+      </div>
+
+      <section class="case-gallery" aria-label="Project visuals">
+        {
+          project.gallery.map((img, i) => (
+            <figure class="gallery-frame codex-frame" data-reveal>
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <figcaption class="font-mono">
+                <span>PLATE {String(i + 1).padStart(2, '0')}</span>
+                <span>{img.alt}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </section>
+
+      <nav class="next-quest codex-frame" aria-label="Next quest" data-reveal>
+        <div>
+          <span class="spec-label font-mono">Next Quest · {nextProject.questCode}</span>
+          <h2 class="next-title font-display">{nextProject.title}</h2>
+          <p class="next-sub">{nextProject.subtitle}</p>
+        </div>
+        <a href={`/work/${nextProject.slug}`} class="btn btn-primary">
+          <span>Warp to Quest</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case-page {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .case-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .case-breadcrumb a {
+    color: var(--accent);
+    transition: color 0.25s var(--ease-out);
+  }
+
+  .case-breadcrumb a:hover {
+    color: var(--accent-bright);
+  }
+
+  .case-title {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .case-subtitle {
+    margin: 0.85rem 0 2rem;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  .case-specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .spec-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .spec-val {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .case-story-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .case-narrative p {
+    margin: 0 0 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .case-links {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .case-gallery {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .gallery-frame {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .gallery-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gallery-frame figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .next-quest {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .next-title {
+    margin: 0.4rem 0 0.25rem;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+  }
+
+  .next-sub {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .case-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .case-story-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .case-specs {
+      grid-template-columns: 1fr;
+    }
+    .gallery-frame figcaption {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+</style>
