@@ -129,14 +129,15 @@ const { project, nextProject } = Astro.props;
 
   .case-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    gap: 0.5rem 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 
   .case-breadcrumb a {

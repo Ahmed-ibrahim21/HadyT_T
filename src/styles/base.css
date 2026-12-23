@@ -417,6 +417,36 @@ button {
   .hud-keys {
     display: none;
   }
+  .hud-xp-cluster {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .hud-xp-bar {
+    flex: 1;
+    max-width: 130px;
+  }
+  #game-toast-host {
+    left: 1rem;
+    right: 1rem;
+    bottom: 54px;
+  }
+  .game-toast {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .btn {
+    width: 100%;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    white-space: normal;
+    text-align: center;
+    word-break: break-word;
+  }
 }
 
 /* Content layer above canvas */

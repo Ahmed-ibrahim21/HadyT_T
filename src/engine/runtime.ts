@@ -370,9 +370,66 @@ function setupMissionDeck(signal: AbortSignal): void {
     { signal }
   );
 
+  // Touch swipe navigation on mobile for the Quest Deck
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const viewport = deck.querySelector<HTMLElement>('.deck-viewport');
+  viewport?.addEventListener(
+    'touchstart',
+    (e: TouchEvent) => {
+      if (!e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true, signal }
+  );
+  viewport?.addEventListener(
+    'touchend',
+    (e: TouchEvent) => {
+      if (!e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goTo(dx < 0 ? current + 1 : current - 1);
+      }
+    },
+    { passive: true, signal }
+  );
+
   // Recenter on resize
   window.addEventListener('resize', () => goTo(current, false), { passive: true, signal });
   requestAnimationFrame(() => goTo(0, false));
+}
+
+function setupMobileMenu(signal: AbortSignal): void {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (!toggle || !drawer) return;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    drawer.hidden = !open;
+  };
+
+  toggle.addEventListener(
+    'click',
+    () => {
+      sanctumAudio.playClick();
+      setOpen(drawer.hidden);
+    },
+    { signal }
+  );
+
+  drawer.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener(
+      'click',
+      () => {
+        sanctumAudio.playClick();
+        setOpen(false);
+      },
+      { signal }
+    );
+  });
 }
 
 /* ==========================================================================
@@ -488,6 +545,7 @@ function initPage(): void {
 
   pageAbort = new AbortController();
   setupAudioBindings();
+  setupMobileMenu(pageAbort.signal);
   setupMainMenuStack();
   setupMissionDeck(pageAbort.signal);
   setupQuestFilters();

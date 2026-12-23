@@ -584,8 +584,9 @@ const mainMenuOptions = [
 
   .intel-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     color: var(--muted);
@@ -964,8 +965,9 @@ const mainMenuOptions = [
 
   .quest-meta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.35rem 0.75rem;
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     color: var(--muted);
@@ -1144,13 +1146,79 @@ const mainMenuOptions = [
   }
 
   @media (max-width: 720px) {
+    .hero {
+      min-height: auto;
+      padding-block: 1.5rem 2.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 11vw, 3.6rem);
+    }
+    .hero-class {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      margin: 0.7rem 0 1.25rem;
+    }
+    .menu-item {
+      padding: 0.78rem 0.95rem;
+      gap: 0.75rem;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+    }
+    .menu-label {
+      font-size: 0.92rem;
+    }
+    .menu-sub {
+      font-size: 0.64rem;
+    }
+    .menu-item:hover,
+    .menu-item.is-focused {
+      transform: none;
+    }
+    .hero-intel {
+      padding: 1.15rem;
+    }
+    .intel-live {
+      min-height: auto;
+    }
+    .deck-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .deck-btn {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.7rem;
+    }
+    .mission-slide {
+      flex: 0 0 88vw;
+    }
+    .slide-foot {
+      padding: 0.9rem 1rem;
+    }
+    .slide-title {
+      font-size: 1.1rem;
+    }
+    .mission-briefing {
+      padding: 1.15rem;
+      gap: 1.1rem;
+    }
+    .brief-side {
+      width: 100%;
+    }
     .quest-grid,
     .vault-grid {
       grid-template-columns: 1fr;
     }
-    .menu-item:hover,
-    .menu-item.is-focused {
-      transform: translateX(4px);
+    .quest-body {
+      padding: 1.1rem;
+    }
+    .summon-box {
+      padding: 1.35rem;
+    }
+    .summon-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .summon-details {
+      padding: 1.05rem;
     }
   }
 </style>

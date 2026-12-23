@@ -47,41 +47,76 @@ const navItems = [
         </span>
         <span data-sound-label>SFX ON</span>
       </button>
+
+      <button
+        type="button"
+        class="menu-toggle font-mono"
+        data-mobile-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span>MENU</span>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile RPG Slide-Down Command Drawer -->
+  <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <div class="container mobile-drawer-inner">
+      {
+        navItems.map((item, idx) => (
+          <a
+            href={item.href}
+            class:list={['mobile-nav-link font-display', { 'is-active': item.active }]}
+            data-mobile-nav-link
+          >
+            <span class="mobile-nav-num font-mono">0{idx + 1}</span>
+            <span>{item.label}</span>
+            <span class="mobile-nav-arrow font-mono" aria-hidden="true">▸</span>
+          </a>
+        ))
+      }
+    </div>
+  </nav>
 </header>
 
 <style>
   .hud-header {
     position: sticky;
     top: 0;
-    z-index: 100;
-    height: var(--hud-h);
+    z-index: 150;
+    min-height: var(--hud-h);
     display: flex;
-    align-items: center;
-    background: linear-gradient(180deg, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.55) 100%);
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.72) 100%);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
 
   .hud-inner {
+    height: var(--hud-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .hud-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     min-height: 44px;
+    min-width: 0;
   }
 
   .brand-diamond {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
     border: 1.5px solid var(--accent);
     transform: rotate(45deg);
     transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out);
@@ -96,6 +131,7 @@ const navItems = [
     display: flex;
     flex-direction: column;
     line-height: 1.1;
+    min-width: 0;
   }
 
   .brand-name {
@@ -103,6 +139,7 @@ const navItems = [
     font-weight: 600;
     letter-spacing: 0.1em;
     color: var(--ink);
+    white-space: nowrap;
   }
 
   .brand-sub {
@@ -166,17 +203,20 @@ const navItems = [
   .hud-controls {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    flex-shrink: 0;
   }
 
-  .sound-btn {
+  .sound-btn,
+  .menu-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 36px;
-    padding: 0.35rem 0.8rem;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.35rem 0.75rem;
     border: 1px solid var(--line);
-    background: rgba(18, 17, 16, 0.75);
+    background: rgba(18, 17, 16, 0.8);
     font-size: 0.7rem;
     letter-spacing: 0.12em;
     color: var(--muted);
@@ -187,10 +227,53 @@ const navItems = [
   }
 
   .sound-btn:hover,
-  .sound-btn.is-active {
+  .sound-btn.is-active,
+  .menu-toggle:hover,
+  .menu-toggle[aria-expanded='true'] {
     border-color: var(--accent);
     color: var(--accent-bright);
     background: var(--accent-soft);
+  }
+
+  .menu-toggle {
+    display: none;
+    color: var(--ink);
+  }
+
+  .menu-toggle-icon {
+    width: 14px;
+    height: 10px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .menu-toggle-icon::before,
+  .menu-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s var(--ease-out), top 0.25s var(--ease-out);
+  }
+
+  .menu-toggle-icon::before {
+    top: 1px;
+  }
+
+  .menu-toggle-icon::after {
+    top: 7px;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle-icon::before {
+    top: 4px;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle-icon::after {
+    top: 4px;
+    transform: rotate(-45deg);
   }
 
   .sound-bars {
@@ -231,19 +314,71 @@ const navItems = [
     }
   }
 
-  @media (max-width: 720px) {
+  /* Mobile Drawer */
+  .mobile-drawer {
+    border-top: 1px solid var(--line);
+    background: rgba(9, 9, 11, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer-inner {
+    display: grid;
+    padding-block: 0.75rem 1rem;
+    gap: 0.35rem;
+  }
+
+  .mobile-nav-link {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(212, 168, 83, 0.14);
+    background: rgba(18, 17, 16, 0.75);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .mobile-nav-link.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+  }
+
+  .mobile-nav-num {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  .mobile-nav-arrow {
+    color: var(--accent);
+  }
+
+  @media (max-width: 780px) {
+    .hud-nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
     .brand-sub {
       display: none;
     }
-    .hud-nav {
-      gap: 0.55rem;
-    }
-    .hud-link {
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+    .brand-name {
+      font-size: 0.88rem;
     }
     .sound-btn span[data-sound-label] {
       display: none;
+    }
+    .sound-btn {
+      padding-inline: 0.6rem;
     }
   }
 </style>
